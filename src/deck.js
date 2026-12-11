@@ -26,3 +26,24 @@ function shuffleDeck(deck){
 
 const shuffledDeck = shuffleDeck(myDeck);
 console.log(shuffledDeck[0]);
+
+
+function dealCards(deck, count){
+  const hand = [];
+  for (let i = 0; i<count;i++){
+    hand.push(deck.pop());
+  }
+  return hand;
+}
+
+
+
+function formatCard(card){
+  return `${card.rank} of ${card.suit}`;
+}
+
+console.log(formatCard(shuffledDeck[0]));
+
+const playerHand = dealCards(shuffledDeck, 5);
+console.log("Player's hand:", playerHand.map(formatCard));
+console.log("Cards left:", shuffledDeck.length);

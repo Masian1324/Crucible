@@ -6,7 +6,7 @@ A full-stack, multi-game card platform featuring **Blackjack**, **Texas Hold'em 
 - [ ] **Step 1:** Core deck engine (`src/deck.js`)
   - [x] Core 52-card deck generator (`createDeck`)
   - [x] Fisher-Yates shuffle algorithm (`shuffleDeck`)
-  - [ ] Dealing cards (`dealCards`) & card formatting (`formatCard`)
+  - [x] Dealing cards (`dealCards`) & card formatting (`formatCard`)
 - [ ] **Step 2:** Blackjack engine (`src/blackjack.js`)
   - [ ] Card point values & hand scoring (handling soft/hard Aces as 1 or 11)
   - [ ] Player actions (`Hit` and `Stand` logic)

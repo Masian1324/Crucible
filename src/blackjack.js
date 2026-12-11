@@ -27,3 +27,11 @@ function calculateScore(hand){
 }
 const score = calculateScore(playerCards)
 console.log("Score:", score)
+
+function hit(deck, hand){
+    hand.push(deck.pop());
+    return hand
+}
+hit(shuffledDeck, playerCards);
+console.log("After hit:", playerCards.map(formatCard));
+console.log("New score:", calculateScore(playerCards));

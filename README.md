@@ -9,7 +9,7 @@ A full-stack, multi-game card platform featuring **Blackjack**, **Texas Hold'em 
   - [x] Dealing cards (`dealCards`) & card formatting (`formatCard`)
 - [ ] **Step 2:** Blackjack engine (`src/blackjack.js`)
   - [x] Card point values & hand scoring (handling soft/hard Aces as 1 or 11)
-  - [ ] Player actions (`Hit` and `Stand` logic)
+  - [x] Player actions (`Hit` and `Stand` logic)
   - [ ] Dealer AI rules (auto-hit until reaching 17+)
   - [ ] Win/loss/push evaluation & chip payouts
 - [ ] **Step 3:** Texas Hold'em 7-card hand evaluator

@@ -9,5 +9,5 @@ A full-stack, multi-game card platform featuring **Blackjack**, **Texas Hold'em 
 - [ ] **Step:** Dou Di Zhu move validator (singles, straights, bombs)
 - [ ] **STEP 5:** Real-time multiplayer server & web UI
 
-###There will be steps added as I code
+-There will be steps added as I code-
 

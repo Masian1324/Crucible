@@ -11,3 +11,12 @@ function createDeck() {
 }
 const myDeck = createDeck();
 console.log(myDeck.length)
+
+
+
+function shuffleDeck(deck){
+  const shuffled = [...deck];
+  for (let i = shuffleDeck.length - 1; i>0; i--){
+    
+  }
+}

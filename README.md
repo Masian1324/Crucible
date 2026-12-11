@@ -4,6 +4,8 @@ A full-stack, multi-game card platform featuring **Blackjack**, **Texas Hold'em 
 
 ## Development Roadmap
 - [ ] **Step 1:** Core 52-card deck generator & Fisher-Yates shuffle (`src/deck.js`)
+  - [x] Core 52-card deck generator (`createDeck`)
+  - [ ] Fisher-Yates shuffle algorithm (`shuffleDeck`)
 - [ ] **Step 2:** Blackjack scoring engine & dealer logic
 - [ ] **Step 3:** Texas Hold'em 7-card hand evaluator
 - [ ] **Step:** Dou Di Zhu move validator (singles, straights, bombs)

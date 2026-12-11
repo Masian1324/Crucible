@@ -9,10 +9,6 @@ function createDeck() {
   }
   return deck
 }
-const myDeck = createDeck();
-console.log(myDeck.length)
-
-
 
 function shuffleDeck(deck){
   const shuffled = [...deck];
@@ -24,10 +20,6 @@ function shuffleDeck(deck){
   return shuffled;
 }
 
-const shuffledDeck = shuffleDeck(myDeck);
-console.log(shuffledDeck[0]);
-
-
 function dealCards(deck, count){
   const hand = [];
   for (let i = 0; i<count;i++){
@@ -36,14 +28,8 @@ function dealCards(deck, count){
   return hand;
 }
 
-
-
 function formatCard(card){
   return `${card.rank} of ${card.suit}`;
 }
 
-console.log(formatCard(shuffledDeck[0]));
-
-const playerHand = dealCards(shuffledDeck, 5);
-console.log("Player's hand:", playerHand.map(formatCard));
-console.log("Cards left:", shuffledDeck.length);
+module.exports = {createDeck, shuffleDeck, dealCards, formatCard};

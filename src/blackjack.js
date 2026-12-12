@@ -1,3 +1,4 @@
+const { create } = require("domain");
 const { createDeck, shuffleDeck, dealCards, formatCard } = require("./deck");
 const readline = require('readline/promises');
 
@@ -83,6 +84,28 @@ async function playBlackjack() {
         bet = Number(answer);
     }
     console.log(`You bet ${bet} chips!`);
+
+    const deck = shuffleDeck(createDeck());
+    const playerHand = dealCards (deck, 2)
+    const dealerHand = dealCards(deck, 2);
+
+    while (true){
+        console.log(`Your hand: ${playerHand.map(formatCard).join(',')} (Score: ${calculateScore(playerHand)})`);
+        console.log(`Dealer's first card: ${formatCard(dealerHand[0])}`);
+        if (calculateScore(playerHand) >= 21) {break;}
+        const choice = await rl.question("Do you want to hit or stand? ");
+        const cleanChoice = choice.toLowerCase().trim(); 
+        if (cleanChoice === 'hit'){
+            hit(deck, playerHand);
+        }
+        else if (cleanChoice === "stand"){
+            break;
+        }
+        else{
+            console.log("Invalid choice. Please type 'hit' or 'stand'")
+        }
+    }
+
     rl.close()
 }
 playBlackjack()

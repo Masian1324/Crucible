@@ -14,7 +14,7 @@ A full-stack, multi-game card platform featuring **Blackjack**, **Texas Hold'em 
   - [x] Win/loss/push evaluation & chip payouts
   - [ ] Interactive terminal game loop (`readline/promises`)
     - [x] Bankroll tracking & bet input validation
-    - [ ] Initial deal & player `hit` / `stand` turn loop
+    - [x] Initial deal & player `hit` / `stand` turn loop
     - [ ] Dealer turn resolution, chip payout updates & play-again loop
 - [ ] **Step 3:** Texas Hold'em 7-card hand evaluator
 - [ ] **Step 4:** Dou Di Zhu move validator (singles, straights, bombs)

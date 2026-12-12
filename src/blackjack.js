@@ -1,4 +1,5 @@
 const { createDeck, shuffleDeck, dealCards, formatCard } = require("./deck");
+const readline = require('readline/promises');
 
 
 function calculateScore(hand){
@@ -70,3 +71,18 @@ function determineWinner(playerHand, dealerHand, bet){
         return { result: "push", payout: 0, message: "The dealer and the player tied" }
     }
 }
+
+
+async function playBlackjack() {
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    let bankroll = 1000;
+    let bet = 0;
+
+    while (bet<=0 || bet>bankroll || Number.isNaN(bet)){
+        const answer = await rl.question(`You have ${bankroll} chips. Enter your bet:`);
+        bet = Number(answer);
+    }
+    console.log(`You bet ${bet} chips!`);
+    rl.close()
+}
+playBlackjack()

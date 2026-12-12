@@ -35,3 +35,42 @@ function hit(deck, hand){
 hit(shuffledDeck, playerCards);
 console.log("After hit:", playerCards.map(formatCard));
 console.log("New score:", calculateScore(playerCards));
+
+function playDealer(deck, dealerHand){
+    while (calculateScore(dealerHand) < 17){
+        hit(deck, dealerHand)
+    }
+    return dealerHand
+}
+
+function determineWinner(playerHand, dealerHand, bet){
+    const playerScore = calculateScore(playerHand)
+    const dealerScore = calculateScore(dealerHand)
+
+    const playerBlackjack = playerHand.length === 2 && playerScore === 21;
+    const dealerBlackjack = dealerHand.length === 2 && dealerScore === 21;
+    if (playerBlackjack && dealerBlackjack){
+        return { result: "push", payout: 0, message: "The dealer and the player both got a blackjack" }
+    }
+    else if (playerBlackjack){
+        return { result: "blackjack", payout: Math.floor(bet * 1.5), message: "Blackjack! You win 3:2!" }
+    }
+    else if (dealerBlackjack){
+        return { result: "lose", payout: -bet, message: "Dealer has Blackjack! Dealer wins." }
+    }
+    else if (playerScore > 21){
+        return { result: "lose", payout: -bet, message: "Player busted" }
+    }
+    else if (dealerScore > 21){
+        return { result: "win", payout: bet, message: "Dealer busted" }
+    }
+    else if (playerScore > dealerScore){
+        return { result: "win", payout: bet, message: "Player wins!" }
+    }
+    else if (dealerScore > playerScore){
+        return { result: "lose", payout: -bet, message: "Dealer wins!" }
+    }
+    else{
+        return { result: "push", payout: 0, message: "The dealer and the player tied" }
+    }
+}

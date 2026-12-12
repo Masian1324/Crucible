@@ -1,7 +1,5 @@
 const { createDeck, shuffleDeck, dealCards, formatCard } = require("./deck");
-const shuffledDeck = shuffleDeck(createDeck());
-const playerCards = dealCards(shuffledDeck, 2)
-console.log("My hand:", playerCards.map(formatCard))
+
 
 function calculateScore(hand){
     let score = 0;
@@ -25,16 +23,13 @@ function calculateScore(hand){
     }
     return score;
 }
-const score = calculateScore(playerCards)
-console.log("Score:", score)
+
 
 function hit(deck, hand){
     hand.push(deck.pop());
     return hand
 }
-hit(shuffledDeck, playerCards);
-console.log("After hit:", playerCards.map(formatCard));
-console.log("New score:", calculateScore(playerCards));
+
 
 function playDealer(deck, dealerHand){
     while (calculateScore(dealerHand) < 17){
@@ -42,6 +37,7 @@ function playDealer(deck, dealerHand){
     }
     return dealerHand
 }
+
 
 function determineWinner(playerHand, dealerHand, bet){
     const playerScore = calculateScore(playerHand)

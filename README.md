@@ -16,7 +16,25 @@ A full-stack, multi-game card platform featuring **Blackjack**, **Texas Hold'em 
     - [x] Bankroll tracking & bet input validation
     - [x] Initial deal & player `hit` / `stand` turn loop
     - [x] Dealer turn resolution, chip payout updates & play-again loop
-- [ ] **Step 3:** Texas Hold'em 7-card hand evaluator
+- [ ] **Step 3:** Texas Hold'em 7-card hand evaluator (`src/poker.js`)
+  - [ ] **3.1** Card rank values & frequency counter helpers
+    - [ ] Map card rank strings (`"2"`–`"Ace"`) to numeric values (`2`–`14`)
+    - [ ] Sort a 5-card hand from highest rank to lowest rank
+    - [ ] Build a rank frequency counter (hash map of how many times each rank appears)
+    - [ ] Build a suit frequency counter (hash map of how many times each suit appears)
+  - [ ] **3.2** Flush & straight detection logic
+    - [ ] Detect a Flush (all 5 cards share the same suit)
+    - [ ] Detect a standard Straight (5 consecutive descending values)
+    - [ ] Handle the Ace-low "Wheel" Straight edge case (`A-2-3-4-5`)
+  - [ ] **3.3** 5-card hand classifier (`evaluate5CardHand`)
+    - [ ] Identify Four of a Kind & Full House from rank counts
+    - [ ] Identify Three of a Kind, Two Pair & One Pair from rank counts
+    - [ ] Combine Flush, Straight, and Pair checks into a unified hand rank (`1`–`9`)
+    - [ ] Return a structured result object (`{ rank, name, values }`) for tie-breaking
+  - [ ] **3.4** 7-card best-hand finder & tie-breaker (`evaluate7CardHand`)
+    - [ ] Generate all 21 possible 5-card combinations from 7 cards
+    - [ ] Write a tie-breaker comparator (`compareHands`) for equal hand ranks & kickers
+    - [ ] Loop through all 21 combinations to find and return the single strongest hand
 - [ ] **Step 4:** Dou Di Zhu move validator (singles, straights, bombs)
 - [ ] **Step 5:** Real-time multiplayer server & web UI
 

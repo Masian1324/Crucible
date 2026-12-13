@@ -18,7 +18,7 @@ A full-stack, multi-game card platform featuring **Blackjack**, **Texas Hold'em 
     - [x] Dealer turn resolution, chip payout updates & play-again loop
 - [ ] **Step 3:** Texas Hold'em 7-card hand evaluator (`src/poker.js`)
   - [ ] **3.1** Card rank values & frequency counter helpers
-    - [ ] Map card rank strings (`"2"`–`"Ace"`) to numeric values (`2`–`14`)
+    - [x] Map card rank strings (`"2"`–`"Ace"`) to numeric values (`2`–`14`)
     - [ ] Sort a 5-card hand from highest rank to lowest rank
     - [ ] Build a rank frequency counter (hash map of how many times each rank appears)
     - [ ] Build a suit frequency counter (hash map of how many times each suit appears)

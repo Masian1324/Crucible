@@ -77,35 +77,53 @@ function determineWinner(playerHand, dealerHand, bet){
 async function playBlackjack() {
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
     let bankroll = 1000;
-    let bet = 0;
+    while (bankroll > 0){
+        let bet = 0;
 
-    while (bet<=0 || bet>bankroll || Number.isNaN(bet)){
-        const answer = await rl.question(`You have ${bankroll} chips. Enter your bet:`);
-        bet = Number(answer);
+        while (bet<=0 || bet>bankroll || Number.isNaN(bet)){
+            const answer = await rl.question(`You have ${bankroll} chips. Enter your bet:`);
+            bet = Number(answer);
+        }
+        console.log(`You bet ${bet} chips!`);
+
+        const deck = shuffleDeck(createDeck());
+        const playerHand = dealCards (deck, 2)
+        const dealerHand = dealCards(deck, 2);
+
+        while (true){
+            console.log(`Your hand: ${playerHand.map(formatCard).join(',')} (Score: ${calculateScore(playerHand)})`);
+            console.log(`Dealer's first card: ${formatCard(dealerHand[0])}`);
+            if (calculateScore(playerHand) >= 21) {break;}
+            const choice = await rl.question("Do you want to hit or stand? ");
+            const cleanChoice = choice.toLowerCase().trim(); 
+            if (cleanChoice === 'hit'){
+                hit(deck, playerHand);
+            }
+            else if (cleanChoice === "stand"){
+                break;
+            }
+            else{
+                console.log("Invalid choice. Please type 'hit' or 'stand'")
+            }
+        }
+        if (calculateScore(playerHand) <= 21){
+            playDealer(deck, dealerHand);
+        }
+        console.log(`Dealer's hand: ${dealerHand.map(formatCard).join(',')} (Score: ${calculateScore(dealerHand)})`);
+        const outcome = determineWinner(playerHand, dealerHand, bet);
+        bankroll += outcome.payout;
+        console.log(outcome.message);
+        console.log(`New bankroll: ${bankroll}`)
+
+        if (bankroll>0){
+            const again = await rl.question("Play another round? (y/n): ");
+            if (again.toLowerCase().trim() !== 'y') { break; }
+        }
     }
-    console.log(`You bet ${bet} chips!`);
-
-    const deck = shuffleDeck(createDeck());
-    const playerHand = dealCards (deck, 2)
-    const dealerHand = dealCards(deck, 2);
-
-    while (true){
-        console.log(`Your hand: ${playerHand.map(formatCard).join(',')} (Score: ${calculateScore(playerHand)})`);
-        console.log(`Dealer's first card: ${formatCard(dealerHand[0])}`);
-        if (calculateScore(playerHand) >= 21) {break;}
-        const choice = await rl.question("Do you want to hit or stand? ");
-        const cleanChoice = choice.toLowerCase().trim(); 
-        if (cleanChoice === 'hit'){
-            hit(deck, playerHand);
-        }
-        else if (cleanChoice === "stand"){
-            break;
-        }
-        else{
-            console.log("Invalid choice. Please type 'hit' or 'stand'")
-        }
-    }
-
+    if (bankroll <= 0) { console.log("You ran out of chips! Game over."); }
     rl.close()
 }
-playBlackjack()
+module.exports = {calculateScore, hit, playDealer, determineWinner};
+if (require.main === module){
+    playBlackjack()
+}

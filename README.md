@@ -16,6 +16,8 @@ A full-stack, multi-game card platform featuring **Blackjack**, **Texas Hold'em 
     - [x] Bankroll tracking & bet input validation
     - [x] Initial deal & player `hit` / `stand` turn loop
     - [x] Dealer turn resolution, chip payout updates & play-again loop
+
+- [ ]**Going to set up the basic webstie with blakcjack first!**
 - [ ] **Step 3:** Texas Hold'em 7-card hand evaluator (`src/poker.js`)
   - [x] **3.1** Card rank values & frequency counter helpers
     - [x] Map card rank strings (`"2"`–`"Ace"`) to numeric values (`2`–`14`)

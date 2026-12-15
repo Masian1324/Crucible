@@ -1,0 +1,2 @@
+Just commands for myself to run stuff :)
+npm run dev (open the dev server)

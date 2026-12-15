@@ -18,7 +18,7 @@ A full-stack, multi-game card platform featuring **Blackjack**, **Texas Hold'em 
     - [x] Dealer turn resolution, chip payout updates & play-again loop
 - [ ] **Side Quest — Blackjack Web UI (`Next.js` + `Tailwind CSS`):** Set up basic website with playable Blackjack first
   - [x] Initialize Next.js + Tailwind CSS app & organize game logic into `engine/`
-  - [ ] Build layout
+  - [x] Build layout
   - [ ] Create reusable `<PlayingCard />` component (suits, ranks, face-down card)
   - [ ] Build interactive Blackjack table UI wired to `engine/blackjack.js`
 - [ ] **Step 3:** Texas Hold'em 7-card hand evaluator (`src/poker.js`)

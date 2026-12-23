@@ -1,4 +1,4 @@
-const { create } = require("domain");
+const {create} = require("domain");
 const { createDeck, shuffleDeck, dealCards, formatCard } = require("./deck");
 const readline = require('readline/promises');
 
